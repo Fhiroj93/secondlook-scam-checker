@@ -114,6 +114,9 @@ export class SupabaseStore implements Store {
   }
 }
 
+/** Vercel deletes files after a while. Collecting reports there without a real database would quietly lose them. */
+export const reportsOn = () => !process.env.VERCEL || !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+
 const g = globalThis as { __store?: Store };
 export function store(): Store {
   const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, DATABASE_PATH } = process.env;

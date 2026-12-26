@@ -35,7 +35,7 @@ Open http://localhost:3000. There is nothing to configure. To see the community 
 
 **Docker:** `docker compose up -d`
 
-**Vercel:** create a Supabase project, run [`supabase/schema.sql`](supabase/schema.sql), and set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Vercel has no permanent disk, so the default SQLite file won't last there.
+**Vercel:** import the repository. Checking messages works at once. Vercel has no permanent disk, so community reports stay off until you create a Supabase project, run [`supabase/schema.sql`](supabase/schema.sql), and set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
 
 Optional keys are described in [`.env.example`](.env.example). Copy it to `.env.local`.
 

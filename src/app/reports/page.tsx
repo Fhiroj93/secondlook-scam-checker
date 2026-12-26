@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { TYPE_NAMES } from "@/content";
 import { minReports, publicView } from "@/server/community";
-import { store } from "@/server/store";
+import { reportsOn, store } from "@/server/store";
 export const metadata: Metadata = { title: "Reported scams" };
 export const dynamic = "force-dynamic";
 export default async function Reports() {
   let list: ReturnType<typeof publicView>[] = [];
+  if (!reportsOn()) return <section className="page-head"><h1>Reported scams</h1><p>Community reports aren&rsquo;t switched on for this site yet. Checking messages works without them. If a message asked you for money in India, report it at <a href="https://cybercrime.gov.in">cybercrime.gov.in</a> or call 1930.</p></section>;
   let failed = false;
   try { list = (await store().list(minReports(), 60)).map(publicView); } catch (e) { console.error(e); failed = true; }
   return (

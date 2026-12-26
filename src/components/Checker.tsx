@@ -47,7 +47,7 @@ export default function Checker() {
   const [checked, setChecked] = useState<{ text: string; result: ScanResult } | null>(null);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
-  const [config, setConfig] = useState({ ai: false });
+  const [config, setConfig] = useState({ ai: false, reports: false });
   const [matches, setMatches] = useState<Match[]>([]);
   const [online, setOnline] = useState<LinkReport | null>(null);
   const [explained, setExplained] = useState("");
@@ -136,7 +136,7 @@ export default function Checker() {
               <div className="acts">
                 {view.level !== "none-found" && <button className="plain" onClick={share}>Warn someone</button>}
                 {link && !online && <button className="plain" disabled={!!busy} onClick={() => act("Following the link safely…", async () => setOnline(await post("/api/link", { url: link })))}>{SHORTENERS.has(view.indicators.domains[0]) ? "Reveal where the link goes" : "Look up this link online"}</button>}
-                {view.kind !== "phone" && reporting === "idle" && view.level !== "none-found" && <button className="plain" onClick={() => setReporting("review")}>Report this scam</button>}
+                {config.reports && view.kind !== "phone" && reporting === "idle" && view.level !== "none-found" && <button className="plain" onClick={() => setReporting("review")}>Report this scam</button>}
               </div>
               {notice && <p role="status" className="notice">{notice}</p>}
               {busy && <p role="status" className="notice">{busy}</p>}
