@@ -2,6 +2,8 @@
 
 **Check a suspicious message, link, email, phone number, screenshot or QR code before you tap, pay or reply.**
 
+**[Check a message now](https://secondlook-scam-checker.vercel.app)**. Community reports are switched off on this public copy.
+
 SecondLook shows people *why* something looks like a scam and what to do next. The check runs in the browser, needs no account or API key, and understands scams that global tools often miss: UPI collect requests, KYC threats, "digital arrest" calls, electricity disconnection texts, and messages in Hindi and Hinglish.
 
 ![The checker](docs/screenshot-1.png)
