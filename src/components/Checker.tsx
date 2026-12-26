@@ -67,9 +67,14 @@ export default function Checker() {
     setError(""); setNotice(""); setMatches([]); setOnline(null); setExplained(""); setReporting("idle");
     setChecked({ text: t, result });
     requestAnimationFrame(() => { out.current?.focus({ preventScroll: true }); out.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
-    const { domains, phones, upiIds } = result.indicators;
-    post<{ matches: Match[] }>("/api/lookup", { signature: signature(redact(t, { keepIndicators: true })), indicators: { domains, phones, upiIds } }).then((r) => { if (run.current === id) setMatches(r.matches); }).catch(() => {});
   }, []);
+
+  // Runs after both the check and the settings are there, whichever comes first.
+  useEffect(() => {
+    if (!config.reports || !checked) return;
+    const id = run.current, { domains, phones, upiIds } = checked.result.indicators;
+    post<{ matches: Match[] }>("/api/lookup", { signature: signature(redact(checked.text, { keepIndicators: true })), indicators: { domains, phones, upiIds } }).then((r) => { if (run.current === id) setMatches(r.matches); }).catch(() => {});
+  }, [checked, config.reports]);
 
   const handleImage = useCallback(async (blob: Blob) => {
     setError(""); setBusy("Reading the picture on your device…");
@@ -118,7 +123,7 @@ export default function Checker() {
           <p className="status" role="status">{busy}</p>
           {error && <p className="error" role="alert">{error}</p>}
         </form>
-        <p className="private">The check runs on your device. To match community reports, we send a one-way fingerprint plus any links, phone numbers and UPI IDs. The message itself stays with you unless you report it or ask for an AI explanation.</p>
+        <p className="private">The check runs on your device. {config.reports ? "To match community reports, we send a one-way fingerprint plus any links, phone numbers and UPI IDs. The message itself stays with you unless you report it or ask for an AI explanation." : `The message stays with you${config.ai ? " unless you ask for an AI explanation" : ""}.`}</p>
         {!checked && <p className="try">See how it works: {EXAMPLES.map(([n, v]) => <button key={n} type="button" className="link" onClick={() => { setText(v); check(v); }}>{n}</button>)}</p>}
       </section>
 
